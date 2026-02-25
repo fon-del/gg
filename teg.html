@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Поиск HTML тегов</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background: #f0f0f0;
+    text-align: center;
+  }
+  input {
+    width: 400px;
+    height: 35px;
+    font-size: 16px;
+    padding: 5px 10px;
+    margin-bottom: 15px;
+  }
+  #result {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #333;
+    background: #fff;
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 6px;
+    min-width: 300px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Поиск значения HTML тега</h2>
+<input type="text" id="tagInput" placeholder="Введите имя тега и нажмите Enter">
+<div id="result"></div>
+
+<script>
+  // Объект с тегами и их описанием
+  const tagDescriptions = {
+    "a": "Тег <a> определяет гиперссылку на другую страницу или элемент.",
+    "p": "Тег <p> задает абзац текста.",
+    "div": "Тег <div> используется для блочного контейнера.",
+    "span": "Тег <span> используется для строчного контейнера.",
+    "h1": "Тег <h1> задает заголовок первого уровня.",
+    "h2": "Тег <h2> задает заголовок второго уровня.",
+    "img": "Тег <img> используется для вставки изображений.",
+    "ul": "Тег <ul> создает маркированный список.",
+    "ol": "Тег <ol> создает нумерованный список.",
+    "li": "Тег <li> задает элемент списка.",
+    "button": "Тег <button> создает кнопку для взаимодействия.",
+    "input": "Тег <input> создает поле ввода данных."
+    // Добавляйте любые теги по желанию
+  };
+
+  const input = document.getElementById('tagInput');
+  const result = document.getElementById('result');
+
+  // Обработка нажатия Enter
+  input.addEventListener('keydown', function(event) {
+    if(event.key === 'Enter') {
+      const tag = input.value.trim().toLowerCase();
+      if(tag in tagDescriptions) {
+        result.textContent = tagDescriptions[tag];
+      } else {
+        result.textContent = "Тег не найден. Попробуйте другой.";
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
